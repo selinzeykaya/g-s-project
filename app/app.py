@@ -1204,8 +1204,6 @@ def page_slides(ver, meta):
                       "Presentation file not found. Build it with `python presentation/build_viewer.py`."))
         return
     html = presentation_html(p.stat().st_mtime)
-    st.caption(tx("Slaytlar arasında ← → tuşları ya da alttaki oklarla geçin. N tuşu konuşmacı notlarını açar.",
-                  "Use ← → or the arrows below to move between slides. N opens the speaker notes."))
     st.iframe(html, height=640)
     st.download_button(tx("Sunumu indir (HTML, tam ekran)", "Download the presentation (HTML, full screen)"),
                        html.encode("utf-8"), "trabzon_arsa_sunum.html", "text/html", icon=":material/slideshow:")
