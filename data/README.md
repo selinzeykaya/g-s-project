@@ -1,0 +1,15 @@
+# Data / Veri
+
+The data files are **not stored on GitHub** (size and source licences).
+Veri dosyaları GitHub'a **konmaz**.
+
+| Folder | Content | How to recreate |
+|---|---|---|
+| `data/raw/` | value points collected from public listings (public columns only) | collected by Sena Öz |
+| `data/layers/osm.gpkg` | OpenStreetMap layers (roads, POIs, coast, zoning) | `python src/osm_layers.py` |
+| `data/layers/rasters/` | Sentinel-2 NDVI/NDBI/MNDWI, DEM, slope, WorldCover, VIIRS, GHSL (30 m, EPSG:32637) | `python src/gee_export.py`, `src/gee_worldcover.py` (Google Earth Engine) |
+| `data/layers/rasters_focal/` | neighbourhood (focal) versions of the rasters | `notebooks/02_oznitelikler_gee_osm.ipynb` |
+| `data/processed/` | value points with features, Moran's I / LISA | `python src/build_dataset.py`, `notebooks/03_mekansal_otokorelasyon.ipynb` |
+
+Full dataset: Zenodo (DOI to be added).
+Listing numbers, URLs and parcel ids are private and are never published.
