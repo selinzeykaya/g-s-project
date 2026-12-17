@@ -20,3 +20,9 @@ qgis/onizleme.png
 # Earth Engine credentials are never stored in the repo
 .config/
 credentials
+
+# local zips (data is shared on Google Drive)
+zipler/
+
+# copyrighted song clip for the live presentation only (not published)
+presentation/audio/

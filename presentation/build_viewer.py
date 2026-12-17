@@ -19,6 +19,7 @@ BLOBS = {
     "7c3a1f0e9d2b4c5a8e6f1a2b3c4d5e02": "cay_bardagi.png",
     "7c3a1f0e9d2b4c5a8e6f1a2b3c4d5e03": "cay_kiz.png",
     "7c3a1f0e9d2b4c5a8e6f1a2b3c4d5e04": "cay_hasadi.jpg",
+    "7c3a1f0e9d2b4c5a8e6f1a2b3c4d5e05": "kuymak.jpg",
 }
 
 
@@ -35,6 +36,10 @@ def build():
         html = (SRC / "slides" / f"{sid}.html").read_text(encoding="utf-8")
         html = re.sub(r"/_blob/([0-9a-f]+)", lambda m: data_uri(BLOBS[m.group(1)]), html)
         slides.append(html)
+    # last-slide music: audio/horon.mp3 if present (e.g. a 20 s clip), otherwise the original tune horon.wav
+    snd = next((HERE / "audio" / n for n in ("horon.mp3", "horon.wav") if (HERE / "audio" / n).exists()), None)
+    music = (f'<audio id="music" preload="auto" src="data:audio/{"mpeg" if snd.suffix == ".mp3" else "wav"};base64,'
+             + base64.b64encode(snd.read_bytes()).decode() + '"></audio>') if snd else ""
     fonts = "".join(f'<link rel="stylesheet" href="{f["href"]}">' for f in deck["faces"].values())
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <title>{deck['title']}</title>{fonts}
@@ -54,7 +59,7 @@ html,body{{margin:0;height:100%;background:#efe6cc;overflow:hidden}}
 body.shownotes #notes{{display:block}}
 </style></head><body>
 <div id="stage">{''.join(slides)}</div>
-<div id="notes"></div>
+{music}<div id="notes"></div>
 <div id="bar"><button id="prev" title="Previous (←)">‹</button><span id="pos"></span>
 <button id="next" title="Next (→)">›</button><button id="nt" title="Speaker notes (N)">Notes</button>
 <button id="fs" title="Full screen (F)">⛶</button></div>
@@ -63,7 +68,7 @@ const S=[...document.querySelectorAll('#stage>section')],stage=document.getEleme
 let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
 function fit(){{const k=Math.min(innerWidth/1920,innerHeight/1080);
  stage.style.transform=`scale(${{k}}) translate(-50%,-50%)`;}}
-function show(n){{i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));
+function show(n){{i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));S.forEach((s,j)=>s.querySelectorAll('iframe[data-src]').forEach(f=>{{const want=j===i?f.dataset.src:'about:blank';if(f.getAttribute('src')!==want)f.setAttribute('src',want);}}));const au=document.getElementById('music');if(au){{if(S[i].dataset.music){{au.currentTime=0;au.play().catch(()=>{{}});}}else if(!au.paused){{au.pause();}}}}
  document.getElementById('pos').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));
  const a=S[i].querySelector('aside');document.getElementById('notes').textContent=a?a.textContent:'';}}
 document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
@@ -74,7 +79,7 @@ addEventListener('keydown',e=>{{if(['ArrowRight','PageDown',' '].includes(e.key)
  else if(e.key==='n'||e.key==='N')document.body.classList.toggle('shownotes');
  else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();}});
 stage.addEventListener('click',e=>{{if(e.clientX>innerWidth/2)show(i+1);else show(i-1);}});
-addEventListener('resize',fit);fit();show(i);
+{{const au=document.getElementById('music');if(au)au.addEventListener('timeupdate',()=>{{const r=au.duration-au.currentTime;au.volume=Math.max(0,Math.min(1,au.currentTime/0.4,r/1.5));}});}}addEventListener('resize',fit);fit();show(i);
 </script></body></html>"""
     out = HERE / "sunum.html"
     out.write_text(page, encoding="utf-8")
