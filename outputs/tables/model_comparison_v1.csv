@@ -1,0 +1,4 @@
+﻿model,trial,params,R2_log,R2_TL,RMSE_TL,MAE_TL,MAPE_%,seconds
+XGBoost,2,"{""n_estimators"": 600, ""learning_rate"": 0.03, ""max_depth"": 4, ""subsample"": 0.8, ""colsample_bytree"": 0.7}",0.645443748090378,0.2660872037709827,15280.99169254764,4720.706251341897,38.34813539480489,3.8
+RandomForest,2,"{""n_estimators"": 500, ""max_features"": 0.5, ""min_samples_leaf"": 2, ""max_depth"": null}",0.6420620879365796,0.2743576695453037,15194.64697517793,4602.49847183455,35.59686473904296,2.9
+LightGBM,3,"{""n_estimators"": 1000, ""learning_rate"": 0.02, ""num_leaves"": 7, ""min_child_samples"": 8, ""subsample"": 0.7, ""subsample_freq"": 1, ""colsample_bytree"": 0.6, ""reg_lambda"": 2.0}",0.6394702452108028,0.27961254330022,15139.52957858831,4705.360956359372,39.01075228503718,1.0

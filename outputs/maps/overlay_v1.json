@@ -1,0 +1,23 @@
+{
+  "median_tl_m2": 2553.029541015625,
+  "version": "v1",
+  "reference_parcel": {
+    "imar_grup": "Konut",
+    "m2": 500.0,
+    "tapu_durumu": "Müstakil Tapulu",
+    "kaks_emsal": null,
+    "gabari": null
+  },
+  "bounds": [
+    [
+      40.6995950603958,
+      39.354173725820274
+    ],
+    [
+      41.132435011938966,
+      39.94916999352074
+    ]
+  ],
+  "vmin": 672.1629638671875,
+  "vmax": 26178.451171875
+}

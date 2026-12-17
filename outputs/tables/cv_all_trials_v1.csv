@@ -1,0 +1,10 @@
+﻿model,trial,params,R2_log,R2_TL,RMSE_TL,MAE_TL,MAPE_%,seconds
+RandomForest,1,"{""n_estimators"": 300, ""max_features"": 1.0, ""min_samples_leaf"": 1, ""max_depth"": null}",0.6412056681252611,0.2791316828947701,15144.581572355362,4662.164142336138,36.936818677382256,2.3
+RandomForest,2,"{""n_estimators"": 500, ""max_features"": 0.5, ""min_samples_leaf"": 2, ""max_depth"": null}",0.6420620879365796,0.2743576695453037,15194.64697517793,4602.49847183455,35.59686473904296,2.9
+RandomForest,3,"{""n_estimators"": 500, ""max_features"": 0.33, ""min_samples_leaf"": 3, ""max_depth"": 14}",0.6357336723476519,0.267683750768952,15264.361580534667,4636.333432347664,36.82822929287217,2.7
+XGBoost,1,"{""n_estimators"": 300, ""learning_rate"": 0.1, ""max_depth"": 6, ""subsample"": 1.0, ""colsample_bytree"": 1.0}",0.6061569980642469,0.2670024005402193,15271.460943856979,4832.948297394987,39.14713896356148,2.8
+XGBoost,2,"{""n_estimators"": 600, ""learning_rate"": 0.03, ""max_depth"": 4, ""subsample"": 0.8, ""colsample_bytree"": 0.7}",0.645443748090378,0.2660872037709827,15280.99169254764,4720.706251341897,38.34813539480489,3.8
+XGBoost,3,"{""n_estimators"": 1000, ""learning_rate"": 0.02, ""max_depth"": 3, ""subsample"": 0.7, ""colsample_bytree"": 0.6, ""min_child_weight"": 3, ""reg_lambda"": 2.0}",0.6401307740279384,0.2857949403808432,15074.425539259546,4698.016436186958,37.13227779533266,5.5
+LightGBM,1,"{""n_estimators"": 300, ""learning_rate"": 0.1, ""num_leaves"": 31, ""min_child_samples"": 20}",0.5997305850914395,0.24692293318098946,15479.218150008164,4997.15576058612,39.735659417923216,0.6
+LightGBM,2,"{""n_estimators"": 600, ""learning_rate"": 0.03, ""num_leaves"": 15, ""min_child_samples"": 10, ""subsample"": 0.8, ""subsample_freq"": 1, ""colsample_bytree"": 0.7}",0.6327370989803884,0.2581288574767251,15363.619710190223,4804.855468916082,36.96112616264385,1.1
+LightGBM,3,"{""n_estimators"": 1000, ""learning_rate"": 0.02, ""num_leaves"": 7, ""min_child_samples"": 8, ""subsample"": 0.7, ""subsample_freq"": 1, ""colsample_bytree"": 0.6, ""reg_lambda"": 2.0}",0.6394702452108028,0.27961254330022,15139.52957858831,4705.360956359372,39.01075228503718,1.0
