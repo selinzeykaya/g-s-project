@@ -11,5 +11,5 @@ Veri dosyaları GitHub'a **konmaz**.
 | `data/layers/rasters_focal/` | neighbourhood (focal) versions of the rasters | `notebooks/02_oznitelikler_gee_osm.ipynb` |
 | `data/processed/` | value points with features, Moran's I / LISA | `python src/build_dataset.py`, `notebooks/03_mekansal_otokorelasyon.ipynb` |
 
-Full dataset: Zenodo (DOI to be added).
+Full dataset (public, view with the link): https://drive.google.com/drive/folders/1YmlvAZUHtpF-eLn4aP1S3MMeAVAiSIrS
 Listing numbers, URLs and parcel ids are private and are never published.
