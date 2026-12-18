@@ -1,7 +1,8 @@
 # Data / Veri
 
-The data files are **not stored on GitHub** (size and source licences).
-Veri dosyaları GitHub'a **konmaz**.
+The listing data is **not stored on GitHub**. Only the GIS layers the web app needs are in the repo:
+`data/layers/osm.gpkg` (OpenStreetMap, ODbL) and `data/layers/rasters_focal/` (Copernicus / ESA / NASA open data).
+İlan verisi GitHub'a **konmaz**; uygulamanın çalışması için gereken katmanlar (osm.gpkg ve rasters_focal) repoda.
 
 | Folder | Content | How to recreate |
 |---|---|---|
