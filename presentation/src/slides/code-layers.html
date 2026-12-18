@@ -1,42 +1,40 @@
 <section id="code-layers">
-<p class="eyebrow">From our code</p>
-<h2>Layers are downloaded by script, not by hand</h2>
-<div class="row grow" style="gap:40px;align-items:stretch">
-<div class="grow" style="min-width:0">
-<p class="codebar">src/gee_export.py</p>
-<pre class="code">s2 = (ee.ImageCollection(
-          "COPERNICUS/S2_SR_HARMONIZED")
-      .filterBounds(region)
-      .filterDate(S2_START, S2_END)
-      .filter(ee.Filter.lt(
-          "CLOUDY_PIXEL_PERCENTAGE", 30))
-      .map(mask_s2).median())
-ndvi = s2.normalizedDifference(["B8", "B4"])
-ndbi = s2.normalizedDifference(["B11", "B8"])
-
-dem   = ee.ImageCollection(
-          "COPERNICUS/DEM/GLO30")...
-slope = ee.Terrain.slope(dem)
-viirs = ee.ImageCollection(
-          "NOAA/VIIRS/DNB/ANNUAL_V22")...</pre>
-</div>
-<div class="grow" style="min-width:0">
-<p class="codebar">src/osm_layers.py</p>
-<pre class="code">layers = {
-  "okullar":    {"amenity": ["school"]},
-  "hastaneler": {"amenity": ["hospital"]},
-  "parklar":    {"leisure": ["park"]},
-  "kiyi":       {"natural": "coastline"},
-  ...
-}
-for name, tags in layers.items():
-    g = ox.features_from_polygon(poly, tags)
-    g.to_file(OUT, layer=name)
-
-roads = ox.graph_from_polygon(
-    poly, network_type="drive")</pre>
-</div>
-</div>
-<p class="foot">Trabzon land valuation · CME434</p>
-<aside>Here are two short excerpts from our code. On the left, Earth Engine: we take all Sentinel-2 images over Trabzon in the 2026 growing season with less than 30 percent cloud, mask the clouds and take the median. Then we compute NDVI from the near-infrared and red bands, and built-up index from short-wave infrared. Slope comes straight from the DEM with ee.Terrain.slope. On the right, OpenStreetMap through the osmnx library: a dictionary of tags defines each layer, such as schools, hospitals, parks and the coastline, and each one is saved into one GeoPackage. The road network is downloaded as a graph for road density. Because everything is scripted, the whole dataset can be rebuilt with one command.</aside>
+<style>
+#code-layers .gis-row{display:flex;gap:26px;align-items:stretch;flex:1;min-height:0}
+#code-layers .gis-col{flex:1;min-width:0;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+#code-layers .gis-t{font-size:30px;font-weight:800;color:var(--ink);line-height:1.1}
+#code-layers .gis-op{font-size:20px;font-weight:700;color:var(--mustard-text);margin-bottom:6px}
+#code-layers .gis-col img{width:100%;height:150px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+#code-layers .gis-cap{font-size:17px;line-height:1.3;color:#6f6553}
+#code-layers .gis-arrow{font-size:26px;line-height:1;color:var(--mustard-text);font-weight:800;text-align:center;margin:2px 0}
+#code-layers .gis-why{font-size:19px;line-height:1.35;color:var(--body);margin-top:auto;padding-top:8px;border-top:2px solid var(--line)}
+#code-layers .gis-frame{display:flex;gap:14px;align-items:center;margin:-14px 0 22px;flex-wrap:wrap}
+#code-layers .gis-frame .chip{font-size:21px}
+</style>
+<p class="eyebrow">GIS processing</p>
+<h2 style="margin-bottom:28px">From raw downloads to analysis-ready layers</h2>
+<div class="gis-frame"><span class="small" style="font-weight:800;color:var(--ink)">Common frame:</span><span class="chip">Reproject → UTM 37N (EPSG:32637)</span><span class="chip">Clip → 3 districts</span><span class="chip">Resample → one 30 m grid</span><span class="chip">890,148 cells</span></div>
+<div class="gis-row"><div class="card gis-col">
+<p class="gis-t">Proximity</p><p class="gis-op">Point layer → distance surface</p>
+<img src="/_blob/7c3a1f0e9d2b4c5a8e6f1a2b3c4d5f00" alt="Schools (OSM points)"><p class="gis-cap">Schools (OSM points)</p>
+<p class="gis-arrow">↓</p>
+<img src="/_blob/7c3a1f0e9d2b4c5a8e6f1a2b3c4d5f01" alt="Distance to nearest school, every 30 m cell"><p class="gis-cap">Distance to nearest school, every 30 m cell</p>
+<p class="gis-why">11 distance layers: centre, coast, roads, transit, schools, hospitals, parks…</p></div><div class="card gis-col">
+<p class="gis-t">Focal statistics</p><p class="gis-op">Pixel → neighbourhood mean</p>
+<img src="/_blob/7c3a1f0e9d2b4c5a8e6f1a2b3c4d5f02" alt="Sentinel-2 NDVI, 30 m pixels"><p class="gis-cap">Sentinel-2 NDVI, 30 m pixels</p>
+<p class="gis-arrow">↓</p>
+<img src="/_blob/7c3a1f0e9d2b4c5a8e6f1a2b3c4d5f03" alt="Mean within a 100 m circle"><p class="gis-cap">Mean within a 100 m circle</p>
+<p class="gis-why">Removes pixel noise; a plot is valued by its surroundings.</p></div><div class="card gis-col">
+<p class="gis-t">Line density</p><p class="gis-op">Road network → density raster</p>
+<img src="/_blob/7c3a1f0e9d2b4c5a8e6f1a2b3c4d5f04" alt="All drivable OSM roads"><p class="gis-cap">All drivable OSM roads</p>
+<p class="gis-arrow">↓</p>
+<img src="/_blob/7c3a1f0e9d2b4c5a8e6f1a2b3c4d5f05" alt="Road length per km² within 500 m"><p class="gis-cap">Road length per km² within 500 m</p>
+<p class="gis-why">How dense and urban the street network is.</p></div><div class="card gis-col">
+<p class="gis-t">Extract values to points</p><p class="gis-op">Raster stack → listing table</p>
+<img src="/_blob/7c3a1f0e9d2b4c5a8e6f1a2b3c4d5f06" alt="Listings on the night-light layer"><p class="gis-cap">Listings on the night-light layer</p>
+<p class="gis-arrow">↓</p>
+<img src="/_blob/7c3a1f0e9d2b4c5a8e6f1a2b3c4d5f07" alt="Each listing gets its slope, NDVI, lights…"><p class="gis-cap">Each listing gets its slope, NDVI, lights…</p>
+<p class="gis-why">Same 26 values for every listing and every map cell.</p></div></div>
+<p class="foot"><span>Trabzon land valuation · CME434<span class="who who-m">Sena Öz</span></span></p>
+<aside>This is where the raw downloads become analysis-ready GIS layers. First we put everything in one frame: every layer is reprojected to UTM zone 37 North, clipped to our three districts and resampled to one 30 metre grid. Then we ran four GIS operations. One, proximity: from point and line layers such as schools, we computed the distance to the nearest feature for every 30 metre cell; we did this for eleven layers. Two, focal statistics: a single satellite pixel is noisy, so for each raster we took the mean inside a 100 metre circle; a plot is valued by its surroundings, not by one pixel. Three, line density: from the whole drivable road network we computed road length per square kilometre within 500 metres. Four, extract values to points: we sampled the whole raster stack at each listing, so every listing gets its 26 values. The same values are computed for each of the 890 thousand map cells, so training and prediction use exactly the same features. We wrote these steps as our own GIS tools, so the whole chain can be rerun in one command. Now that every location is described, Sudenas will look at the prices and train the model.</aside>
 </section>

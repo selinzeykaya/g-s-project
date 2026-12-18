@@ -25,6 +25,6 @@ for name, grid in PARAM_GRID.items():
             oof[te] = m.predict(X.iloc[te])</pre>
 </div>
 </div>
-<p class="foot">Trabzon land valuation · CME434</p>
+<p class="foot"><span>Trabzon land valuation · CME434<span class="who who-p">Sudenas Baran</span></span></p>
 <aside>We model the logarithm of price per square metre, because prices are strongly skewed and the log turns errors into percentages. For validation we cut the study area into two by two kilometre blocks; a block is either completely in the training set or completely in the test set. This is GroupKFold with the block id as the group, five folds. So the model is always tested on places it has not seen, which is what happens when it predicts a new neighbourhood. We tried three models, Random Forest, XGBoost and LightGBM, each with three parameter sets, and every trial is scored on exactly the same folds. The code on the right is a simplified excerpt of train.py.</aside>
 </section>
