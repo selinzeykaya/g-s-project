@@ -20,6 +20,14 @@ BLOBS = {
     "7c3a1f0e9d2b4c5a8e6f1a2b3c4d5e03": "cay_kiz.png",
     "7c3a1f0e9d2b4c5a8e6f1a2b3c4d5e04": "cay_hasadi.jpg",
     "7c3a1f0e9d2b4c5a8e6f1a2b3c4d5e05": "kuymak.jpg",
+    "7c3a1f0e9d2b4c5a8e6f1a2b3c4d5f07": "g_samp_b.jpg",
+    "7c3a1f0e9d2b4c5a8e6f1a2b3c4d5f06": "g_samp_a.jpg",
+    "7c3a1f0e9d2b4c5a8e6f1a2b3c4d5f05": "g_dens_b.jpg",
+    "7c3a1f0e9d2b4c5a8e6f1a2b3c4d5f04": "g_dens_a.jpg",
+    "7c3a1f0e9d2b4c5a8e6f1a2b3c4d5f03": "g_focal_b.jpg",
+    "7c3a1f0e9d2b4c5a8e6f1a2b3c4d5f02": "g_focal_a.jpg",
+    "7c3a1f0e9d2b4c5a8e6f1a2b3c4d5f01": "g_prox_b.jpg",
+    "7c3a1f0e9d2b4c5a8e6f1a2b3c4d5f00": "g_prox_a.jpg",
 }
 
 
@@ -68,7 +76,8 @@ const S=[...document.querySelectorAll('#stage>section')],stage=document.getEleme
 let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
 function fit(){{const k=Math.min(innerWidth/1920,innerHeight/1080);
  stage.style.transform=`scale(${{k}}) translate(-50%,-50%)`;}}
-function show(n){{i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));S.forEach((s,j)=>s.querySelectorAll('iframe[data-src]').forEach(f=>{{const want=j===i?f.dataset.src:'about:blank';if(f.getAttribute('src')!==want)f.setAttribute('src',want);}}));const au=document.getElementById('music');if(au){{if(S[i].dataset.music){{au.currentTime=0;au.play().catch(()=>{{}});}}else if(!au.paused){{au.pause();}}}}
+function syncDance(sec){{S.forEach(s=>s.classList.remove('dancing'));if(!sec.dataset.beatStart)return;const st=+sec.dataset.beatStart,au=document.getElementById('music');if(!au){{sec.style.setProperty('--dd','0s');sec.classList.add('dancing');return;}}const tick=()=>{{if(S[i]!==sec||au.ended||sec.classList.contains('dancing'))return;if(!au.paused&&au.currentTime>=st){{sec.style.setProperty('--dd',(st-au.currentTime).toFixed(3)+'s');sec.classList.add('dancing');return;}}requestAnimationFrame(tick);}};requestAnimationFrame(tick);}}
+function show(n){{i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));S.forEach((s,j)=>s.querySelectorAll('iframe[data-src]').forEach(f=>{{const want=j===i?f.dataset.src:'about:blank';if(f.getAttribute('src')!==want)f.setAttribute('src',want);}}));const au=document.getElementById('music');if(au){{if(S[i].dataset.music){{au.currentTime=0;au.play().catch(()=>{{S[i].style.setProperty('--dd','0s');S[i].classList.add('dancing');}});}}else if(!au.paused){{au.pause();}}}}syncDance(S[i]);
  document.getElementById('pos').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));
  const a=S[i].querySelector('aside');document.getElementById('notes').textContent=a?a.textContent:'';}}
 document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
@@ -79,7 +88,7 @@ addEventListener('keydown',e=>{{if(['ArrowRight','PageDown',' '].includes(e.key)
  else if(e.key==='n'||e.key==='N')document.body.classList.toggle('shownotes');
  else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();}});
 stage.addEventListener('click',e=>{{if(e.clientX>innerWidth/2)show(i+1);else show(i-1);}});
-{{const au=document.getElementById('music');if(au)au.addEventListener('timeupdate',()=>{{const r=au.duration-au.currentTime;au.volume=Math.max(0,Math.min(1,au.currentTime/0.4,r/1.5));}});}}addEventListener('resize',fit);fit();show(i);
+{{const au=document.getElementById('music');if(au)au.addEventListener('ended',()=>S.forEach(s=>s.classList.remove('dancing')));if(au)au.addEventListener('timeupdate',()=>{{const r=au.duration-au.currentTime;au.volume=Math.max(0,Math.min(1,au.currentTime/0.4,r/1.5));}});}}addEventListener('resize',fit);fit();show(i);
 </script></body></html>"""
     out = HERE / "sunum.html"
     out.write_text(page, encoding="utf-8")

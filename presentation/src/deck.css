@@ -78,3 +78,9 @@ section > p.small { text-align: center; }
 #cover, #thanks { justify-content: center !important; gap: 72px; text-align: center; }
 #cover .stack, #thanks .stack { align-items: center; }
 #cover > .row, #thanks > .row { justify-content: center !important; gap: 96px; }
+
+.who { font-weight: 800; display: inline-flex; align-items: center; gap: 10px; margin-left: 14px; }
+.who::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: currentColor; }
+.who-m { color: #8A6810; } .who-m::before { background: var(--mustard); }
+.who-p { color: #B5653F; } .who-p::before { background: var(--peach); }
+.who-s { color: #4F7A3E; } .who-s::before { background: var(--sage); }
