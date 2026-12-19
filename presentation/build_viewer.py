@@ -1,3 +1,4 @@
+import re
 """Build presentation/sunum.html: a self-contained slide viewer from src/ (deck.css + slides/*.html).
 Images referenced as /_blob/<id> are replaced by base64 data from presentation/img."""
 import base64, json, re
@@ -62,14 +63,11 @@ html,body{{margin:0;height:100%;background:#efe6cc;overflow:hidden}}
  box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.35;transition:opacity .2s}}
 #bar:hover{{opacity:1}}
 #bar button{{border:0;background:#f2cf68;color:#3b3220;border-radius:999px;padding:6px 14px;font:700 14px Nunito,sans-serif;cursor:pointer}}
-#notes{{display:none;position:fixed;left:0;right:0;bottom:0;max-height:30%;overflow:auto;background:#fffaea;
- border-top:3px solid #d4a22c;padding:14px 24px 56px;font:16px/1.5 Nunito,sans-serif;color:#3b3220}}
-body.shownotes #notes{{display:block}}
 </style></head><body>
-<div id="stage">{''.join(slides)}</div>
-{music}<div id="notes"></div>
+<div id="stage">{''.join(re.sub(r"<aside\b.*?</aside>", "", x, flags=re.S) for x in slides)}</div>
+{music}
 <div id="bar"><button id="prev" title="Previous (←)">‹</button><span id="pos"></span>
-<button id="next" title="Next (→)">›</button><button id="nt" title="Speaker notes (N)">Notes</button>
+<button id="next" title="Next (→)">›</button>
 <button id="fs" title="Full screen (F)">⛶</button></div>
 <script>
 const S=[...document.querySelectorAll('#stage>section')],stage=document.getElementById('stage');
@@ -78,14 +76,11 @@ function fit(){{const k=Math.min(innerWidth/1920,innerHeight/1080);
  stage.style.transform=`scale(${{k}}) translate(-50%,-50%)`;}}
 function syncDance(sec){{S.forEach(s=>s.classList.remove('dancing'));if(!sec.dataset.beatStart)return;const st=+sec.dataset.beatStart,au=document.getElementById('music');if(!au){{sec.style.setProperty('--dd','0s');sec.classList.add('dancing');return;}}const tick=()=>{{if(S[i]!==sec||au.ended||sec.classList.contains('dancing'))return;if(!au.paused&&au.currentTime>=st){{sec.style.setProperty('--dd',(st-au.currentTime).toFixed(3)+'s');sec.classList.add('dancing');return;}}requestAnimationFrame(tick);}};requestAnimationFrame(tick);}}
 function show(n){{i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));S.forEach((s,j)=>s.querySelectorAll('iframe[data-src]').forEach(f=>{{const want=j===i?f.dataset.src:'about:blank';if(f.getAttribute('src')!==want)f.setAttribute('src',want);}}));const au=document.getElementById('music');if(au){{if(S[i].dataset.music){{au.currentTime=0;au.play().catch(()=>{{S[i].style.setProperty('--dd','0s');S[i].classList.add('dancing');}});}}else if(!au.paused){{au.pause();}}}}syncDance(S[i]);
- document.getElementById('pos').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));
- const a=S[i].querySelector('aside');document.getElementById('notes').textContent=a?a.textContent:'';}}
+ document.getElementById('pos').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}}
 document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
-document.getElementById('nt').onclick=()=>document.body.classList.toggle('shownotes');
 document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 addEventListener('keydown',e=>{{if(['ArrowRight','PageDown',' '].includes(e.key))show(i+1);
  else if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);
- else if(e.key==='n'||e.key==='N')document.body.classList.toggle('shownotes');
  else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();}});
 stage.addEventListener('click',e=>{{if(e.clientX>innerWidth/2)show(i+1);else show(i-1);}});
 {{const au=document.getElementById('music');if(au)au.addEventListener('ended',()=>S.forEach(s=>s.classList.remove('dancing')));if(au)au.addEventListener('timeupdate',()=>{{const r=au.duration-au.currentTime;au.volume=Math.max(0,Math.min(1,au.currentTime/0.4,r/1.5));}});}}addEventListener('resize',fit);fit();show(i);

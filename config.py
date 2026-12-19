@@ -11,8 +11,8 @@ MEMBERS = [
     ("Zeynep Selin Kaya", "2210213060"),
 ]
 
-HOSTED_URL = "https://<app-adresi>.streamlit.app"  # TODO after deployment
-ZENODO_DOI = "10.5281/zenodo.XXXXXXX"  # TODO after Zenodo release
+HOSTED_URL = "https://trabzon-arsa.streamlit.app"
+ZENODO_DOI = "10.5281/zenodo.25417622"
 
 CRS_PROJECTED = "EPSG:32637"  # WGS 84 / UTM zone 37N
 CRS_GEOGRAPHIC = "EPSG:4326"
