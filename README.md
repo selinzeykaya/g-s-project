@@ -113,4 +113,4 @@ See `data/processed/data_dictionary.md` for the source, date and resolution of e
 
 Öz S., Baran S., Kaya Z. S. (2026). *Machine-Learning Land Valuation and Decision Support System for Trabzon.*
 CME434 Geographic Information Systems, Karabük University. Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab.
-Zenodo. https://doi.org/10.5281/zenodo.25417622
+Zenodo. https://doi.org/10.5281/zenodo.25417621
