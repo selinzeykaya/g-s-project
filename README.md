@@ -1,8 +1,7 @@
 # Trabzon Arsa Değeri Tahmini ve Karar Destek Sistemi
 ### Machine-Learning Land Valuation and Decision Support System for Trabzon
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25417622.svg)](https://doi.org/10.5281/zenodo.25417622)
-
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25417621.svg)](https://doi.org/10.5281/zenodo.25417621)
 **Course:** CME434 Geographic Information Systems, Karabük University
 **Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab**
 
