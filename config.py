@@ -12,7 +12,7 @@ MEMBERS = [
 ]
 
 HOSTED_URL = "https://trabzon-arsa.streamlit.app"
-ZENODO_DOI = "10.5281/zenodo.25417622"
+ZENODO_DOI = "10.5281/zenodo.25417621"
 
 CRS_PROJECTED = "EPSG:32637"  # WGS 84 / UTM zone 37N
 CRS_GEOGRAPHIC = "EPSG:4326"
