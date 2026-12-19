@@ -1,7 +1,7 @@
 # Trabzon Arsa Değeri Tahmini ve Karar Destek Sistemi
 ### Machine-Learning Land Valuation and Decision Support System for Trabzon
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25417622.svg)](https://doi.org/10.5281/zenodo.25417622)
 
 **Course:** CME434 Geographic Information Systems, Karabük University
 **Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab**
@@ -12,7 +12,7 @@
 | Sudenas Baran | 2210213021 |
 | Zeynep Selin Kaya | 2210213060 |
 
-**Hosted system:** https://<app-adresi>.streamlit.app
+**Hosted system:** https://trabzon-arsa.streamlit.app
 
 ### Contributions
 
@@ -114,4 +114,4 @@ See `data/processed/data_dictionary.md` for the source, date and resolution of e
 
 Öz S., Baran S., Kaya Z. S. (2026). *Machine-Learning Land Valuation and Decision Support System for Trabzon.*
 CME434 Geographic Information Systems, Karabük University. Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab.
-Zenodo. https://doi.org/10.5281/zenodo.XXXXXXX
+Zenodo. https://doi.org/10.5281/zenodo.25417622
